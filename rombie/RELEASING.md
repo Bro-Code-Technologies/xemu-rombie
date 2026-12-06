@@ -244,3 +244,41 @@ Setup details are in Rombie's Docs page.
 
 The Xbox engine is free software under the GNU GPL v2 or later, as xemu is. The source for this release is the commit tagged `rombie-xbox-engine-2026.1.0` in this repository.
 ```
+
+### Ready to paste for 2026.1.1
+
+```markdown
+## Rombie Xbox Engine 2026.1.1
+
+The Xbox engine is the small Windows program that runs original Xbox games for [Rombie](https://rombie.app). You install it once. After that, Rombie starts it whenever you play an Xbox game, and the game plays on Rombie's page like any other console.
+
+### Install
+
+1. Download `rombie-xbox-engine-setup.exe` below and run it. It isn't code-signed: if your browser says the file isn't commonly downloaded, choose **Keep**, and if Windows says it protected your PC, choose **More info**, then **Run anyway**. Click **Install**. It installs the engine for your Windows user, with no administrator needed, and tells you when it's set up.
+2. Play an Xbox game in Rombie. The first time, your browser asks to open Rombie Xbox Engine: tick **Always allow** and open it. It may also ask whether the site can access other apps and services on your device: allow that too.
+
+To update the engine, run a newer setup. To remove it, use Installed apps in Windows Settings.
+
+Would you rather keep the engine in a folder of your own? Download `rombie-xbox-engine-2026.1.1-windows-x64.zip` instead, unzip it into a folder you'll keep and run `rombie-xbox-engine.exe` once. If you move the folder, run the engine once more from its new place. To remove it, run `rombie-xbox-engine.exe --unregister`, then delete the folder.
+
+### What you need
+
+- Windows 10 (22H2) or Windows 11, 64-bit
+- A graphics card with OpenGL 4.0
+- Chrome or Edge on the same computer
+- Your own Xbox MCPX boot ROM, flash BIOS and game discs (`.iso`, in XISO form). None are included, and none leave your computer.
+
+Setup details are in Rombie's Docs page.
+
+### About this release
+
+- New in 2026.1.1: the engine comes with a one-click setup, `rombie-xbox-engine-setup.exe`, that installs it for your Windows user and sets it up, and your browser now asks to open Rombie Xbox Engine, where it used to name xemu. Set up an earlier engine from its zip? Run the setup, and the browser starts the new engine from then on. Save states made on 2026.1.0 can't be loaded by this version (Rombie shows which version made each one); in-game saves carry over.
+- Built from xemu, with Rombie's engine mode and a few small hooks, all on the `rombie` branch of this repository.
+- Runs without a window and talks to Rombie only over your own computer.
+- Includes xemu-dashboard's blank hard disk image, which every game's own disk starts from. It contains no Microsoft code.
+- Rombie shows an "update the Xbox engine" message if your version is too old for it. There is no auto-updater.
+
+### License and source
+
+The Xbox engine is free software under the GNU GPL v2 or later, as xemu is. The source for this release is the commit tagged `rombie-xbox-engine-2026.1.1` in this repository.
+```
