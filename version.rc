@@ -1,10 +1,10 @@
 #include <winver.h>
 #include "config-host.h"
-#include "xemu-version-macro.h"
+#include "ui/rombie-engine-version.h"
 
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION XEMU_VERSION_MAJOR,XEMU_VERSION_MINOR,XEMU_VERSION_PATCH,XEMU_VERSION_COMMIT
-PRODUCTVERSION XEMU_VERSION_MAJOR,XEMU_VERSION_MINOR,XEMU_VERSION_PATCH,XEMU_VERSION_COMMIT
+FILEVERSION ROMBIE_XBOX_ENGINE_VERSION_MAJOR,ROMBIE_XBOX_ENGINE_VERSION_MINOR,ROMBIE_XBOX_ENGINE_VERSION_PATCH,0
+PRODUCTVERSION ROMBIE_XBOX_ENGINE_VERSION_MAJOR,ROMBIE_XBOX_ENGINE_VERSION_MINOR,ROMBIE_XBOX_ENGINE_VERSION_PATCH,0
 FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
 FILEOS VOS_NT_WINDOWS32
 FILETYPE VFT_APP
@@ -14,12 +14,14 @@ FILESUBTYPE VFT2_UNKNOWN
   {
     BLOCK "040904E4"
     {
-      VALUE "CompanyName", "https://xemu.app"
-      VALUE "FileDescription", "xemu: Original Xbox Emulator"
-      VALUE "FileVersion", XEMU_VERSION
+      VALUE "CompanyName", "Bro Code Technologies LLC"
+      VALUE "FileDescription", "Rombie Xbox Engine"
+      VALUE "FileVersion", ROMBIE_XBOX_ENGINE_VERSION
       VALUE "LegalCopyright", "Copyright various authors. Released under the GNU General Public License."
       VALUE "LegalTrademarks", "QEMU is a trademark of Fabrice Bellard."
-      VALUE "ProductName", "xemu"
+      VALUE "OriginalFilename", "rombie-xbox-engine.exe"
+      VALUE "ProductName", "Rombie Xbox Engine"
+      VALUE "ProductVersion", ROMBIE_XBOX_ENGINE_VERSION
     }
   }
   BLOCK "VarFileInfo"

@@ -52,7 +52,10 @@ never by changing the files of the old one.
 ## Steps
 
 1. **Make the change** on the `rombie` branch.
-   - `ui/rombie-engine-version.h`: `ROMBIE_XBOX_ENGINE_VERSION`.
+   - `ui/rombie-engine-version.h`: all four macros (`_MAJOR`, `_MINOR`, `_PATCH`
+     and the `ROMBIE_XBOX_ENGINE_VERSION` string). The version resource in
+     `version.rc` uses the same macros, which is what Windows and the browser's
+     "Open Rombie Xbox Engine?" prompt show.
    - `ALLOWED_ORIGINS` in `ui/xui/rombie-engine.cc`, if the pages allowed to
      drive the engine change. Then update Rombie's `.docs/architecture.md`
      (Xbox, the Security bullet) to match.
