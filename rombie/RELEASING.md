@@ -4,8 +4,8 @@ How a new engine version gets from this fork to a download on GitHub. The engine
 is built and released from `github.com/Bro-Code-Technologies/xemu-rombie`
 (branch `rombie`, checked out at `C:\Users\Michael\Projects\rombie-premium-engines\xemu-rombie`); the
 build itself is in [docs/rombie/notes.md](../docs/rombie/notes.md#building-windows-target).
-This file covers what comes after the code works: the version, the zip, the
-tag, the GitHub release and promoting it.
+This file covers what comes after the code works: the version, the zip and the
+setup, the tag, the GitHub release and promoting it.
 
 A person publishes the release. Nothing here is automated.
 
@@ -17,7 +17,12 @@ A person publishes the release. Nothing here is automated.
 | Git tag | `rombie-xbox-engine-<version>` | `rombie-xbox-engine-2026.0.0` |
 | Release name | `Rombie Xbox Engine <version>` | `Rombie Xbox Engine 2026.0.0` |
 | Zip (from `package.ps1`) | `rombie-xbox-engine-<version>-windows-x64.zip` | `rombie-xbox-engine-2026.0.0-windows-x64.zip` |
+| Setup (from `package.ps1`) | `rombie-xbox-engine-setup.exe`, the same name in every release | `rombie-xbox-engine-setup.exe` |
 | Commit message | `Rombie Xbox engine <version>: <what changed>` | `Rombie Xbox engine 2026.0.0: first release` |
+
+The setup's name carries no version, so
+`https://github.com/Bro-Code-Technologies/xemu-rombie/releases/latest/download/rombie-xbox-engine-setup.exe`
+(`XBOX_ENGINE_SETUP` in Rombie's `src/lib/xboxEngine.ts`) always reaches the latest release's.
 
 Versions follow Rombie's other engines: `N` counts up through the year and goes
 back to 0 in January. Raise `N` when the engine's behavior changes and `patch`
@@ -36,6 +41,10 @@ GitHub's "latest" skips pre-releases. So:
 - An **official release** (the "latest release") is what every Rombie player is
   sent to. Promote one only after it has been checked on staging, and before the
   `apps.rombie.system.xbox` flag is switched on in production.
+- While `apps.rombie.system.xbox.engine-setup` is on, Rombie's Get and Update links
+  download `XBOX_ENGINE_SETUP`, the latest release's setup. Switch it on only once
+  the latest release carries the setup, and switch it off before making a release
+  without one the latest (a rollback to an older release, say).
 
 A bug found after a release has gone out is fixed in a new version (2026.0.1),
 never by changing the files of the old one.
@@ -64,11 +73,22 @@ never by changing the files of the old one.
    powershell -File rombie\package.ps1
    ```
    It writes `dist\rombie-xbox-engine-<version>-windows-x64.zip` (about 50 MB;
-   the name is taken from `ui/rombie-engine-version.h`). It downloads the blank
-   hard disk image and its license from the pinned xemu-dashboard release and
-   stops if either file's SHA-256 differs. `dist\` is not tracked by git.
-6. **Try the zip the way a player would.** Unzip it into a new folder outside
-   the build tree, then:
+   the name is taken from `ui/rombie-engine-version.h`) and
+   `dist\rombie-xbox-engine-setup.exe`, which installs the same files for the
+   current Windows user (`rombie\setup.iss`), and prints the setup's SHA-256. It
+   downloads the blank hard disk image and its license from the pinned
+   xemu-dashboard release and stops if either file's SHA-256 differs. The setup
+   is built with Inno Setup 7, whose compiler `package.ps1` expects at
+   `%LOCALAPPDATA%\Programs\Inno Setup 7\ISCC.exe` (or pass `-Iscc <path>`).
+   `dist\` is not tracked by git.
+6. **Try the setup and the zip the way a player would.** Run
+   `rombie-xbox-engine-setup.exe` and click Install: it installs into
+   `%LOCALAPPDATA%\Programs\Rombie Xbox Engine`, says the engine is set up, and
+   points the `rombie-xbox://` link there. Play an Xbox game from Rombie's dev
+   server (`http://localhost:10020`), then run the setup again (an update) and
+   play again. Installed apps in Windows Settings removes it, its link and
+   `%LOCALAPPDATA%\RombieXbox`. Then unzip the zip into a new folder outside the
+   build tree, and:
    - `.\rombie-xbox-engine.exe --version | Out-String` prints the new version.
      The engine has no console window, so PowerShell only shows its output when
      it is piped, as here.
@@ -87,13 +107,14 @@ never by changing the files of the old one.
    1. Choose the tag you just pushed.
    2. Release title: `Rombie Xbox Engine <version>`.
    3. Paste the description from the template below.
-   4. Attach `rombie-xbox-engine-<version>-windows-x64.zip`.
+   4. Attach `rombie-xbox-engine-<version>-windows-x64.zip` and
+      `rombie-xbox-engine-setup.exe`.
    5. For a release that still needs staging: tick **Set as a pre-release**.
       Otherwise tick **Set as the latest release**.
    6. Publish release.
-9. **Check the release page.** The zip is attached with the right name, the tag
-   points at the commit you meant, and the download works. For a pre-release,
-   also open `.../releases/latest` and confirm it did **not** change.
+9. **Check the release page.** The zip and the setup are attached with the right
+   names, the tag points at the commit you meant, and the downloads work. For a
+   pre-release, also open `.../releases/latest` and confirm it did **not** change.
 
 ## Promoting a pre-release to the official release
 
@@ -118,11 +139,12 @@ The Xbox engine is the small Windows program that runs original Xbox games for [
 
 ### Install
 
-1. Download `rombie-xbox-engine-<version>-windows-x64.zip` below and unzip it into a folder you'll keep.
-2. Run `rombie-xbox-engine.exe` once. It isn't code-signed, so if Windows says it protected your PC, choose **More info**, then **Run anyway**. The engine tells you when it's set up.
-3. Play an Xbox game in Rombie. The first time, your browser asks to open Rombie Xbox Engine: tick **Always allow** and open it. It may also ask whether the site can access other apps and services on your device: allow that too.
+1. Download `rombie-xbox-engine-setup.exe` below and run it. It isn't code-signed: if your browser says the file isn't commonly downloaded, choose **Keep**, and if Windows says it protected your PC, choose **More info**, then **Run anyway**. Click **Install**. It installs the engine for your Windows user, with no administrator needed, and tells you when it's set up.
+2. Play an Xbox game in Rombie. The first time, your browser asks to open Rombie Xbox Engine: tick **Always allow** and open it. It may also ask whether the site can access other apps and services on your device: allow that too.
 
-If you move the folder, run the engine once more from its new place. To remove it, run `rombie-xbox-engine.exe --unregister`, then delete the folder.
+To update the engine, run a newer setup. To remove it, use Installed apps in Windows Settings.
+
+Would you rather keep the engine in a folder of your own? Download `rombie-xbox-engine-<version>-windows-x64.zip` instead, unzip it into a folder you'll keep and run `rombie-xbox-engine.exe` once. If you move the folder, run the engine once more from its new place. To remove it, run `rombie-xbox-engine.exe --unregister`, then delete the folder.
 
 ### What you need
 
